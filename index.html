@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nacional Piso Uberlândia — Porcelanatos, Pisos e Revestimentos</title>
+<meta name="description" content="Mais do que um showroom. Porcelanatos, pisos, revestimentos, louças e metais das melhores marcas em Uberlândia. Receba seu orçamento direto no WhatsApp.">
+<meta property="og:title" content="Nacional Piso — Mais do que um showroom">
+<meta property="og:description" content="Porcelanatos e revestimentos das melhores marcas em Uberlândia. 4,6★ no Google com mais de 288 avaliações.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/webp" href="logo-nacional-piso.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --preto:#0e0e0e;
+    --preto-soft:#181818;
+    --amarelo:#f5b301;
+    --amarelo-hover:#ffc61a;
+    --branco:#ffffff;
+    --off:#f6f4f0;
+    --cinza:#6b6b6b;
+    --borda:#e8e4dd;
+    --whats:#25d366;
+    --whats-hover:#1fbd5a;
+    --radius:14px;
+    --shadow:0 10px 30px rgba(0,0,0,.10);
+    --font-head:'Archivo',sans-serif;
+    --font-body:'Inter',sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--font-body);color:var(--preto);background:var(--branco);line-height:1.6;-webkit-font-smoothing:antialiased}
+  img{max-width:100%;display:block}
+  a{text-decoration:none;color:inherit}
+  h1,h2,h3,h4{font-family:var(--font-head);line-height:1.15}
+  .container{width:min(1160px,92%);margin-inline:auto}
+  section{padding:80px 0}
+
+  /* ===== Botões ===== */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-weight:700;font-family:var(--font-head);
+    padding:16px 30px;border-radius:999px;font-size:1rem;transition:.25s;cursor:pointer;border:none}
+  .btn svg{flex-shrink:0}
+  .btn-whats{background:var(--whats);color:#fff}
+  .btn-whats:hover{background:var(--whats-hover);transform:translateY(-2px);box-shadow:0 12px 24px rgba(37,211,102,.35)}
+  .btn-amarelo{background:var(--amarelo);color:var(--preto)}
+  .btn-amarelo:hover{background:var(--amarelo-hover);transform:translateY(-2px);box-shadow:0 12px 24px rgba(245,179,1,.35)}
+  .btn-ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.35)}
+  .btn-ghost:hover{border-color:var(--amarelo);color:var(--amarelo)}
+
+  /* ===== Header ===== */
+  header{position:absolute;top:0;left:0;right:0;z-index:100;background:transparent}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:18px}
+  .logo{display:flex;align-items:center}
+  .logo img{height:64px;width:auto}
+  @media(max-width:600px){.logo img{height:50px}}
+  .nav-links{display:flex;gap:26px;align-items:center}
+  .nav-links a{color:rgba(255,255,255,.88);font-weight:600;font-size:.95rem;transition:.2s}
+  .nav-links a:hover{color:var(--amarelo)}
+  .nav-right{display:flex;align-items:center;gap:20px}
+  .nav-fone{display:flex;align-items:center;gap:8px;font-weight:700;font-family:var(--font-head);font-size:.95rem;color:#fff}
+  .nav-fone svg{color:var(--whats)}
+  .nav .btn{padding:11px 22px;font-size:.9rem}
+  @media(max-width:1000px){.nav-links{display:none}}
+  @media(max-width:640px){.nav-fone{display:none}}
+
+  /* ===== Hero ===== */
+  .hero{background:
+    linear-gradient(100deg,rgba(10,10,10,.94) 30%,rgba(10,10,10,.55) 65%,rgba(10,10,10,.35)),
+    url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1800&q=80') center/cover;
+    color:#fff;padding:170px 0 90px;position:relative}
+  .hero-grid{max-width:660px}
+  .tag{display:inline-flex;align-items:center;gap:8px;background:rgba(245,179,1,.14);border:1px solid rgba(245,179,1,.45);
+    color:var(--amarelo);font-weight:600;font-size:.85rem;padding:8px 16px;border-radius:999px;margin-bottom:24px}
+  .hero h1{font-size:clamp(2.3rem,5.2vw,3.5rem);font-weight:800;margin-bottom:20px}
+  .hero h1 em{font-style:normal;color:var(--amarelo)}
+  .hero p{font-size:1.12rem;color:rgba(255,255,255,.82);margin-bottom:34px;max-width:560px}
+  .hero-ctas{display:flex;gap:16px;flex-wrap:wrap}
+
+  /* ===== Números ===== */
+  .numeros{background:var(--preto);color:#fff;padding:34px 0}
+  .numeros-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;text-align:center}
+  .num strong{display:block;font-family:var(--font-head);font-weight:800;font-size:2rem;color:var(--amarelo)}
+  .num span{font-size:.9rem;color:rgba(255,255,255,.72)}
+
+  /* ===== Section head ===== */
+  .sec-head{max-width:680px;margin-bottom:52px}
+  .sec-head.center{margin-inline:auto;text-align:center}
+  .kicker{display:inline-block;font-weight:700;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--preto);background:var(--amarelo);padding:6px 14px;border-radius:6px;margin-bottom:16px}
+  .sec-head h2{font-size:clamp(1.8rem,3.6vw,2.5rem);font-weight:800;margin-bottom:14px}
+  .sec-head p{color:var(--cinza);font-size:1.05rem}
+
+  /* ===== Produtos (cards numerados) ===== */
+  .prod-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+  .prod{background:#fff;border:1px solid var(--borda);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:.25s}
+  .prod:hover{box-shadow:var(--shadow);transform:translateY(-4px)}
+  .prod-img{position:relative;aspect-ratio:16/10;overflow:hidden}
+  .prod-img img{width:100%;height:100%;object-fit:cover;transition:.5s}
+  .prod:hover .prod-img img{transform:scale(1.06)}
+  .prod-num{position:absolute;top:14px;left:14px;background:var(--amarelo);color:var(--preto);
+    font-family:var(--font-head);font-weight:800;font-size:.8rem;padding:5px 12px;border-radius:6px}
+  .prod-body{padding:24px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .prod-body h3{font-size:1.2rem;font-weight:700}
+  .prod-body p{font-size:.92rem;color:var(--cinza);flex:1}
+  .prod-body .link{display:inline-flex;align-items:center;gap:6px;margin-top:10px;color:#1a9e4b;font-weight:700;font-size:.95rem}
+  .prod-body .link:hover{color:var(--whats-hover)}
+
+  /* ===== Formulário ===== */
+  .form-sec{background:var(--preto);color:#fff}
+  .form-wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+  @media(max-width:900px){.form-wrap{grid-template-columns:1fr}}
+  .form-sec .kicker{background:var(--amarelo)}
+  .form-sec h2{font-size:clamp(1.8rem,3.6vw,2.5rem);font-weight:800;margin-bottom:14px}
+  .form-sec h2 em{font-style:normal;color:var(--amarelo)}
+  .form-sec .lead{color:rgba(255,255,255,.75);font-size:1.05rem;margin-bottom:26px}
+  .form-check{display:flex;flex-direction:column;gap:12px}
+  .form-check div{display:flex;gap:10px;align-items:flex-start;color:rgba(255,255,255,.85);font-size:.96rem}
+  .form-check svg{color:var(--amarelo);flex-shrink:0;margin-top:4px}
+  .form-card{background:#fff;color:var(--preto);border-radius:var(--radius);padding:36px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+  .form-card h3{font-size:1.25rem;font-weight:800;margin-bottom:20px}
+  .campo{margin-bottom:16px}
+  .campo label{display:block;font-weight:600;font-size:.88rem;margin-bottom:6px}
+  .campo input,.campo select,.campo textarea{width:100%;padding:13px 15px;border:1.5px solid var(--borda);border-radius:10px;
+    font-family:var(--font-body);font-size:.95rem;background:var(--off);transition:.2s;color:var(--preto)}
+  .campo input:focus,.campo select:focus,.campo textarea:focus{outline:none;border-color:var(--amarelo);background:#fff}
+  .campo textarea{resize:vertical;min-height:84px}
+  .form-card .btn{width:100%;margin-top:6px}
+  .form-obs{font-size:.78rem;color:var(--cinza);text-align:center;margin-top:12px}
+
+  /* ===== Marcas ===== */
+  .marcas{background:var(--off)}
+  .marcas-grupo{margin-bottom:36px}
+  .marcas-grupo h3{font-size:.85rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--cinza);margin-bottom:18px;text-align:center}
+  .marcas-track{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 18px}
+  .marca{font-family:var(--font-head);font-weight:700;font-size:1.02rem;color:var(--preto);
+    background:#fff;border:1px solid var(--borda);border-radius:10px;padding:12px 24px;transition:.2s}
+  .marca:hover{border-color:var(--amarelo);box-shadow:var(--shadow);transform:translateY(-2px)}
+
+  /* ===== Como funciona ===== */
+  .passos-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
+  .passo{background:var(--off);border:1px solid var(--borda);border-radius:var(--radius);padding:32px 28px;position:relative}
+  .passo-num{font-family:var(--font-head);font-weight:900;font-size:2.6rem;color:var(--amarelo);line-height:1;margin-bottom:16px}
+  .passo h3{font-size:1.15rem;font-weight:700;margin-bottom:10px}
+  .passo p{font-size:.93rem;color:var(--cinza)}
+
+  /* ===== Depoimentos ===== */
+  .depo{background:var(--preto);color:#fff}
+  .depo .sec-head h2{color:#fff}
+  .depo .sec-head p{color:rgba(255,255,255,.7)}
+  .depo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+  .depo-card{background:var(--preto-soft);border:1px solid rgba(255,255,255,.1);border-radius:var(--radius);padding:30px;display:flex;flex-direction:column;gap:16px}
+  .stars{color:var(--amarelo);letter-spacing:2px}
+  .depo-card p{color:rgba(255,255,255,.82);font-size:.97rem}
+  .depo-autor{display:flex;align-items:center;gap:12px;margin-top:auto}
+  .avatar{width:44px;height:44px;border-radius:50%;background:var(--amarelo);color:var(--preto);display:grid;place-items:center;font-family:var(--font-head);font-weight:800}
+  .depo-autor strong{display:block;font-size:.95rem;color:#fff}
+  .depo-autor span{font-size:.8rem;color:rgba(255,255,255,.55)}
+  .google-badge{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:44px;flex-wrap:wrap}
+  .google-badge .nota{font-family:var(--font-head);font-weight:800;font-size:2rem;color:var(--amarelo)}
+  .google-badge a{color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+  .google-badge a:hover{color:var(--amarelo)}
+
+  /* ===== Lojas ===== */
+  .lojas-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:stretch}
+  @media(max-width:900px){.lojas-grid{grid-template-columns:1fr}}
+  .loja-card{background:var(--off);border:1px solid var(--borda);border-radius:var(--radius);padding:32px;margin-bottom:20px}
+  .loja-card h3{font-size:1.25rem;font-weight:800;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+  .loja-card h3 .pin{color:var(--amarelo)}
+  .loja-info{display:flex;flex-direction:column;gap:10px;font-size:.96rem;color:#3c3c3c}
+  .loja-info div{display:flex;gap:10px;align-items:flex-start}
+  .loja-info svg{flex-shrink:0;margin-top:3px;color:var(--preto)}
+  .mapa{border-radius:var(--radius);overflow:hidden;min-height:420px;box-shadow:var(--shadow)}
+  .mapa iframe{width:100%;height:100%;min-height:420px;border:0}
+
+  /* ===== Footer ===== */
+  footer{background:var(--preto);color:rgba(255,255,255,.72);padding:56px 0 28px;font-size:.92rem}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;margin-bottom:40px}
+  @media(max-width:800px){.foot-grid{grid-template-columns:1fr}}
+  footer h4{color:#fff;font-size:1rem;margin-bottom:16px}
+  footer a:hover{color:var(--amarelo)}
+  footer .logo img{height:64px}
+  .foot-links{display:flex;flex-direction:column;gap:10px}
+  .foot-base{border-top:1px solid rgba(255,255,255,.1);padding-top:24px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.82rem;color:rgba(255,255,255,.45)}
+
+  /* ===== WhatsApp flutuante ===== */
+  .whats-float{position:fixed;right:22px;bottom:22px;z-index:200;width:60px;height:60px;border-radius:50%;
+    background:var(--whats);display:grid;place-items:center;box-shadow:0 8px 24px rgba(37,211,102,.45);transition:.25s;animation:pulse 2.4s infinite}
+  .whats-float:hover{transform:scale(1.1)}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.45)}70%{box-shadow:0 0 0 18px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+
+  /* ===== Reveal ===== */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.on{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<!-- ===================== HEADER ===================== -->
+<header>
+  <div class="container nav">
+    <a class="logo" href="#topo">
+      <img src="logo-cor-branco.png" alt="Nacional Piso">
+    </a>
+    <nav class="nav-links">
+      <a href="#produtos">Produtos</a>
+      <a href="#marcas">Marcas</a>
+      <a href="#depoimentos">Depoimentos</a>
+      <a href="#lojas">Nossa loja</a>
+    </nav>
+    <div class="nav-right">
+      <a class="nav-fone" href="https://wa.me/5534984319447" target="_blank" rel="noopener">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2z"/></svg>
+        (34) 98431-9447
+      </a>
+      <a class="btn btn-amarelo" href="#orcamento">Pedir orçamento</a>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero" id="topo">
+  <div class="container hero-grid">
+    <span class="tag">★ 4,6 no Google · Mais de 288 avaliações</span>
+    <h1>O piso que você procura, com <em>atendimento de showroom</em> e preço justo.</h1>
+    <p>Villagres, Roca, Delta, Helena, Majopar e as melhores marcas do Brasil em porcelanatos, pisos, revestimentos, louças e metais — em Uberlândia e região.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-whats" href="https://wa.me/5534984319447?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.77 14.03c-.24.68-1.4 1.3-1.93 1.35-.52.05-1.01.24-3.4-.71-2.87-1.13-4.68-4.06-4.82-4.25-.14-.19-1.15-1.53-1.15-2.92 0-1.39.73-2.07.99-2.36.26-.29.57-.36.76-.36.19 0 .38 0 .55.01.18.01.41-.07.65.5.24.58.82 2 .9 2.14.07.14.12.31.02.5-.09.19-.14.31-.28.48-.14.17-.29.37-.42.5-.14.14-.29.29-.12.57.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.45.12.62-.07.17-.19.71-.83.9-1.12.19-.29.38-.24.64-.14.26.09 1.65.78 1.93.92.29.14.48.22.55.34.07.12.07.68-.17 1.35z"/></svg>
+        Falar no WhatsApp
+      </a>
+      <a class="btn btn-ghost" href="#orcamento">Receber orçamento</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== NÚMEROS ===================== -->
+<div class="numeros">
+  <div class="container numeros-grid">
+    <div class="num"><strong>+40 anos</strong><span>de história em Uberlândia</span></div>
+    <div class="num"><strong>+9 marcas</strong><span>líderes do mercado</span></div>
+    <div class="num"><strong>Showroom</strong><span>completo em Uberlândia</span></div>
+    <div class="num"><strong>4,6 ★</strong><span>288 avaliações no Google</span></div>
+  </div>
+</div>
+
+<!-- ===================== PRODUTOS ===================== -->
+<section id="produtos">
+  <div class="container">
+    <div class="sec-head center reveal">
+      <span class="kicker">Nossos produtos</span>
+      <h2>Tudo para a sua obra em um só lugar</h2>
+      <p>Escolha a categoria e consulte os preços direto no WhatsApp — nossos especialistas respondem rápido.</p>
+    </div>
+    <div class="prod-grid">
+      <div class="prod reveal">
+        <div class="prod-img">
+          <span class="prod-num">P.01</span>
+          <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=800&q=80" alt="Ambiente com porcelanato de grande formato" loading="lazy">
+        </div>
+        <div class="prod-body">
+          <h3>Porcelanatos</h3>
+          <p>Grandes formatos, acabamentos polido, acetinado e natural das marcas líderes.</p>
+          <a class="link" href="https://wa.me/5534984319447?text=Ol%C3%A1!%20Quero%20ver%20pre%C3%A7os%20de%20porcelanatos." target="_blank" rel="noopener">Ver preços no WhatsApp →</a>
+        </div>
+      </div>
+      <div class="prod reveal">
+        <div class="prod-img">
+          <span class="prod-num">P.02</span>
+          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80" alt="Sala com piso cerâmico moderno" loading="lazy">
+        </div>
+        <div class="prod-body">
+          <h3>Pisos &amp; Revestimentos</h3>
+          <p>Opções para todos os estilos e orçamentos, de área interna à fachada.</p>
+          <a class="link" href="https://wa.me/5534984319447?text=Ol%C3%A1!%20Quero%20ver%20pre%C3%A7os%20de%20pisos%20e%20revestimentos." target="_blank" rel="noopener">Ver preços no WhatsApp →</a>
+        </div>
+      </div>
+      <div class="prod reveal">
+        <div class="prod-img">
+          <span class="prod-num">P.03</span>
+          <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=800&q=80" alt="Área externa com piso antiderrapante" loading="lazy">
+        </div>
+        <div class="prod-body">
+          <h3>Pisos Externos</h3>
+          <p>Linhas antiderrapantes e de alta resistência para áreas externas, garagens e piscinas.</p>
+          <a class="link" href="https://wa.me/5534984319447?text=Ol%C3%A1!%20Quero%20ver%20pre%C3%A7os%20de%20pisos%20externos." target="_blank" rel="noopener">Ver preços no WhatsApp →</a>
+        </div>
+      </div>
+      <div class="prod reveal">
+        <div class="prod-img">
+          <span class="prod-num">P.04</span>
+          <img src="https://images.unsplash.com/photo-1620626011761-996317b8d101?auto=format&fit=crop&w=800&q=80" alt="Banheiro com louças e metais de design" loading="lazy">
+        </div>
+        <div class="prod-body">
+          <h3>Louças &amp; Metais</h3>
+          <p>Cubas, bacias, torneiras e acabamentos Roca e outras marcas que completam o projeto.</p>
+          <a class="link" href="https://wa.me/5534984319447?text=Ol%C3%A1!%20Quero%20ver%20pre%C3%A7os%20de%20lou%C3%A7as%20e%20metais." target="_blank" rel="noopener">Ver preços no WhatsApp →</a>
+        </div>
+      </div>
+      <div class="prod reveal">
+        <div class="prod-img">
+          <span class="prod-num">P.05</span>
+          <img src="https://images.unsplash.com/photo-1581858726788-75bc0f6a952d?auto=format&fit=crop&w=800&q=80" alt="Materiais de construção e argamassas" loading="lazy">
+        </div>
+        <div class="prod-body">
+          <h3>Materiais de Construção</h3>
+          <p>Argamassas, rejuntes e tudo o que a instalação perfeita exige.</p>
+          <a class="link" href="https://wa.me/5534984319447?text=Ol%C3%A1!%20Quero%20ver%20pre%C3%A7os%20de%20materiais%20de%20constru%C3%A7%C3%A3o." target="_blank" rel="noopener">Ver preços no WhatsApp →</a>
+        </div>
+      </div>
+      <div class="prod reveal">
+        <div class="prod-img">
+          <span class="prod-num">P.06</span>
+          <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=800&q=80" alt="Banheiro revestido com porcelanato" loading="lazy">
+        </div>
+        <div class="prod-body">
+          <h3>Revestimentos de Parede</h3>
+          <p>Texturas e acabamentos para dar personalidade a banheiros, cozinhas e fachadas.</p>
+          <a class="link" href="https://wa.me/5534984319447?text=Ol%C3%A1!%20Quero%20ver%20pre%C3%A7os%20de%20revestimentos%20de%20parede." target="_blank" rel="noopener">Ver preços no WhatsApp →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FORMULÁRIO ===================== -->
+<section class="form-sec" id="orcamento">
+  <div class="container form-wrap">
+    <div class="reveal">
+      <span class="kicker">Orçamento rápido</span>
+      <h2>Receba seu orçamento <em>direto no WhatsApp</em></h2>
+      <p class="lead">Preencha os dados ao lado e fale com um especialista. Sem compromisso, sem enrolação.</p>
+      <div class="form-check">
+        <div>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          <span>Cálculo exato da quantidade de material para o seu ambiente</span>
+        </div>
+        <div>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          <span>Orientação de especialistas na escolha do produto ideal</span>
+        </div>
+        <div>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          <span>Entrega rápida em Uberlândia e região</span>
+        </div>
+      </div>
+    </div>
+    <form class="form-card reveal" id="form-orcamento">
+      <h3>Preencha e fale com um especialista</h3>
+      <div class="campo">
+        <label for="f-nome">Seu nome</label>
+        <input type="text" id="f-nome" name="nome" placeholder="Ex.: Maria Silva" required>
+      </div>
+      <div class="campo">
+        <label for="f-produto">O que você procura?</label>
+        <select id="f-produto" name="produto" required>
+          <option value="" disabled selected>Selecione uma opção</option>
+          <option>Porcelanatos</option>
+          <option>Pisos e Revestimentos</option>
+          <option>Pisos Externos</option>
+          <option>Louças e Metais</option>
+          <option>Materiais de Construção</option>
+          <option>Revestimentos de Parede</option>
+          <option>Ainda não sei — quero orientação</option>
+        </select>
+      </div>
+      <div class="campo">
+        <label for="f-detalhes">Detalhes do projeto <span style="font-weight:400;color:var(--cinza)">(opcional)</span></label>
+        <textarea id="f-detalhes" name="detalhes" placeholder="Ex.: sala de 25m², quero porcelanato acetinado..."></textarea>
+      </div>
+      <button type="submit" class="btn btn-whats">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.77 14.03c-.24.68-1.4 1.3-1.93 1.35-.52.05-1.01.24-3.4-.71-2.87-1.13-4.68-4.06-4.82-4.25-.14-.19-1.15-1.53-1.15-2.92 0-1.39.73-2.07.99-2.36.26-.29.57-.36.76-.36.19 0 .38 0 .55.01.18.01.41-.07.65.5.24.58.82 2 .9 2.14.07.14.12.31.02.5-.09.19-.14.31-.28.48-.14.17-.29.37-.42.5-.14.14-.29.29-.12.57.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.45.12.62-.07.17-.19.71-.83.9-1.12.19-.29.38-.24.64-.14.26.09 1.65.78 1.93.92.29.14.48.22.55.34.07.12.07.68-.17 1.35z"/></svg>
+        Receber orçamento no WhatsApp
+      </button>
+      <p class="form-obs">Ao enviar, você será direcionado para o WhatsApp da Nacional Piso.</p>
+    </form>
+  </div>
+</section>
+
+<!-- ===================== MARCAS ===================== -->
+<section class="marcas" id="marcas">
+  <div class="container">
+    <div class="sec-head center reveal">
+      <span class="kicker">Marcas parceiras</span>
+      <h2>As melhores marcas do mercado</h2>
+      <p>Trabalhamos apenas com fabricantes reconhecidos pela qualidade, design e durabilidade.</p>
+    </div>
+    <div class="marcas-grupo reveal">
+      <h3>Porcelanatos, pisos e revestimentos</h3>
+      <div class="marcas-track">
+        <span class="marca">Villagres</span>
+        <span class="marca">Helena Porcelanato</span>
+        <span class="marca">Delta Porcelanatos</span>
+        <span class="marca">Majopar</span>
+        <span class="marca">Strufaldi</span>
+        <span class="marca">Studio Morandin</span>
+        <span class="marca">Inout Premium</span>
+        <span class="marca">Vila Art</span>
+      </div>
+    </div>
+    <div class="marcas-grupo reveal">
+      <h3>Louças e metais</h3>
+      <div class="marcas-track">
+        <span class="marca">Roca</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== COMO FUNCIONA ===================== -->
+<section>
+  <div class="container">
+    <div class="sec-head center reveal">
+      <span class="kicker">Como funciona</span>
+      <h2>Do primeiro contato à entrega, sem complicação</h2>
+    </div>
+    <div class="passos-grid">
+      <div class="passo reveal">
+        <div class="passo-num">01</div>
+        <h3>Você entra em contato</h3>
+        <p>Pelo WhatsApp ou pelo formulário: conte o que procura e a metragem do seu ambiente.</p>
+      </div>
+      <div class="passo reveal">
+        <div class="passo-num">02</div>
+        <h3>Receba orçamento + orientação</h3>
+        <p>Nossos especialistas indicam o produto ideal e calculam a quantidade exata de material.</p>
+      </div>
+      <div class="passo reveal">
+        <div class="passo-num">03</div>
+        <h3>Entrega rápida na sua obra</h3>
+        <p>Logística ágil em Uberlândia e região para a sua obra não parar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== DEPOIMENTOS ===================== -->
+<section class="depo" id="depoimentos">
+  <div class="container">
+    <div class="sec-head center reveal">
+      <span class="kicker">Quem compra, confia</span>
+      <h2>O que nossos clientes dizem</h2>
+      <p>Avaliação 4,6 de 5 no Google, com mais de 288 avaliações de clientes reais.</p>
+    </div>
+    <div class="depo-grid">
+      <div class="depo-card reveal">
+        <span class="stars">★★★★★</span>
+        <p>"Atendimento excelente! Me ajudaram a escolher o porcelanato ideal e calcularam certinho a quantidade. Não sobrou nem faltou material."</p>
+        <div class="depo-autor">
+          <span class="avatar">M</span>
+          <div><strong>Cliente Google</strong><span>Avaliação verificada</span></div>
+        </div>
+      </div>
+      <div class="depo-card reveal">
+        <span class="stars">★★★★★</span>
+        <p>"Showroom lindo, com muitas opções expostas em ambientes montados. Dá pra ver exatamente como o piso vai ficar na sua casa."</p>
+        <div class="depo-autor">
+          <span class="avatar">R</span>
+          <div><strong>Cliente Google</strong><span>Avaliação verificada</span></div>
+        </div>
+      </div>
+      <div class="depo-card reveal">
+        <span class="stars">★★★★★</span>
+        <p>"Preço justo, entrega no prazo combinado e vendedores que realmente entendem do assunto. Recomendo para quem está construindo ou reformando."</p>
+        <div class="depo-autor">
+          <span class="avatar">A</span>
+          <div><strong>Cliente Google</strong><span>Avaliação verificada</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="google-badge reveal">
+      <span class="nota">4,6</span>
+      <span class="stars" style="font-size:1.3rem">★★★★★</span>
+      <a href="https://www.google.com/search?q=nacional+piso+uberl%C3%A2ndia#lrd=0x94a445e9565f555f:0x479f3af8d50ae9ff,1,,,," target="_blank" rel="noopener">Ver as 288 avaliações no Google →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== LOJAS ===================== -->
+<section id="lojas">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="kicker">Nossa loja</span>
+      <h2>Venha nos visitar</h2>
+      <p>Conheça de perto o maior showroom de pisos e revestimentos da região — o café é por nossa conta.</p>
+    </div>
+    <div class="lojas-grid">
+      <div>
+        <div class="loja-card reveal">
+          <h3><span class="pin">📍</span> Uberlândia — MG</h3>
+          <div class="loja-info">
+            <div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Av. Floriano Peixoto, 4212 — Custódio Pereira, Uberlândia - MG, 38405-184</span></div>
+            <div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>(34) 3212-0099 · WhatsApp (34) 98431-9447</span></div>
+            <div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>Seg a Sex: 7h30 às 17h30 · Sáb: 7h30 às 12h30</span></div>
+          </div>
+        </div>
+        <a class="btn btn-amarelo reveal" href="https://maps.google.com/?q=Nacional+Piso+Av.+Floriano+Peixoto+4212+Uberl%C3%A2ndia" target="_blank" rel="noopener">Traçar rota no Google Maps</a>
+      </div>
+      <div class="mapa reveal">
+        <iframe
+          src="https://www.google.com/maps?q=Av.+Floriano+Peixoto,+4212+-+Cust%C3%B3dio+Pereira,+Uberl%C3%A2ndia+-+MG,+38405-184&output=embed"
+          loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          title="Mapa — Nacional Piso Uberlândia"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="#topo" style="margin-bottom:16px">
+          <img src="logo-cor-branco.png" alt="Nacional Piso">
+        </a>
+        <p style="margin-top:14px;max-width:320px">Mais do que um showroom. Referência em pisos, porcelanatos, revestimentos, louças e metais em Uberlândia.</p>
+      </div>
+      <div>
+        <h4>Navegação</h4>
+        <div class="foot-links">
+          <a href="#produtos">Produtos</a>
+          <a href="#orcamento">Pedir orçamento</a>
+          <a href="#marcas">Marcas</a>
+          <a href="#depoimentos">Depoimentos</a>
+          <a href="#lojas">Nossa loja</a>
+        </div>
+      </div>
+      <div>
+        <h4>Contato</h4>
+        <div class="foot-links">
+          <a href="https://wa.me/5534984319447" target="_blank" rel="noopener">WhatsApp: (34) 98431-9447</a>
+          <a href="tel:+553432120099">Telefone: (34) 3212-0099</a>
+          <a href="https://www.instagram.com/nacionalpisouberlandia/" target="_blank" rel="noopener">Instagram @nacionalpisouberlandia</a>
+          <a href="https://nacionalpisos.com.br/" target="_blank" rel="noopener">nacionalpisos.com.br</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>© 2026 Nacional Piso. Todos os direitos reservados.</span>
+      <span>Av. Floriano Peixoto, 4212 — Uberlândia/MG</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ===================== WHATSAPP FLUTUANTE ===================== -->
+<a class="whats-float" href="https://wa.me/5534984319447?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.77 14.03c-.24.68-1.4 1.3-1.93 1.35-.52.05-1.01.24-3.4-.71-2.87-1.13-4.68-4.06-4.82-4.25-.14-.19-1.15-1.53-1.15-2.92 0-1.39.73-2.07.99-2.36.26-.29.57-.36.76-.36.19 0 .38 0 .55.01.18.01.41-.07.65.5.24.58.82 2 .9 2.14.07.14.12.31.02.5-.09.19-.14.31-.28.48-.14.17-.29.37-.42.5-.14.14-.29.29-.12.57.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.45.12.62-.07.17-.19.71-.83.9-1.12.19-.29.38-.24.64-.14.26.09 1.65.78 1.93.92.29.14.48.22.55.34.07.12.07.68-.17 1.35z"/></svg>
+</a>
+
+<script>
+  // Animação de entrada das seções
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } });
+  }, { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Formulário → WhatsApp com mensagem montada
+  document.getElementById('form-orcamento').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    const nome = document.getElementById('f-nome').value.trim();
+    const produto = document.getElementById('f-produto').value;
+    const detalhes = document.getElementById('f-detalhes').value.trim();
+    let msg = 'Olá! Me chamo ' + nome + ' e quero um orçamento de ' + produto + '.';
+    if (detalhes) msg += ' Detalhes do projeto: ' + detalhes;
+    window.open('https://wa.me/5534984319447?text=' + encodeURIComponent(msg), '_blank');
+  });
+</script>
+
+</body>
+</html>
