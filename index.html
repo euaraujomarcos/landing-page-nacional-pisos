@@ -31,7 +31,7 @@
   }
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{font-family:var(--font-body);color:var(--preto);background:var(--branco);line-height:1.6;-webkit-font-smoothing:antialiased}
+  body{font-family:var(--font-body);color:var(--preto);background:var(--branco);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
   img{max-width:100%;display:block}
   a{text-decoration:none;color:inherit}
   h1,h2,h3,h4{font-family:var(--font-head);line-height:1.15}
@@ -62,8 +62,19 @@
   .nav-fone{display:flex;align-items:center;gap:8px;font-weight:700;font-family:var(--font-head);font-size:.95rem;color:#fff}
   .nav-fone svg{color:var(--whats)}
   .nav .btn{padding:11px 22px;font-size:.9rem}
-  @media(max-width:1000px){.nav-links{display:none}}
-  @media(max-width:640px){.nav-fone{display:none}}
+  .menu-btn{display:none;background:transparent;border:2px solid rgba(255,255,255,.4);border-radius:10px;
+    width:44px;height:44px;place-items:center;color:#fff;cursor:pointer;transition:.2s;flex-shrink:0}
+  .menu-btn:hover{border-color:var(--amarelo);color:var(--amarelo)}
+  @media(max-width:1000px){
+    .menu-btn{display:grid}
+    .nav-links{display:none;position:absolute;top:100%;left:0;right:0;
+      background:rgba(10,10,10,.97);flex-direction:column;align-items:flex-start;gap:2px;
+      padding:12px 4% 18px;border-bottom:1px solid rgba(255,255,255,.12)}
+    .nav-links.open{display:flex}
+    .nav-links a{padding:12px 8px;width:100%;font-size:1.05rem}
+  }
+  @media(max-width:640px){.nav-fone{display:none}.nav-right{gap:12px}}
+  @media(max-width:480px){.nav .btn{padding:10px 14px;font-size:.82rem}}
 
   /* ===== Hero ===== */
   .hero{background:
@@ -193,6 +204,40 @@
   /* ===== Reveal ===== */
   .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
   .reveal.on{opacity:1;transform:none}
+
+  /* ===== Responsivo: tablets ===== */
+  @media(max-width:900px){
+    section{padding:60px 0}
+    .sec-head{margin-bottom:40px}
+    .form-wrap{gap:36px}
+  }
+
+  /* ===== Responsivo: celulares ===== */
+  @media(max-width:768px){
+    section{padding:52px 0}
+    .hero{padding:130px 0 60px}
+    .hero p{font-size:1.02rem}
+    .numeros{padding:26px 0}
+    .numeros-grid{grid-template-columns:repeat(2,1fr);gap:20px 12px}
+    .num strong{font-size:1.55rem}
+    .num span{font-size:.82rem}
+    .form-card{padding:26px 20px}
+    .mapa{min-height:320px}
+    .mapa iframe{min-height:320px}
+    .loja-card{padding:24px 20px}
+    .prod-body{padding:20px}
+    .passo{padding:26px 22px}
+    .depo-card{padding:24px 20px}
+  }
+  @media(max-width:480px){
+    .hero{padding:118px 0 52px}
+    .hero-ctas .btn{width:100%}
+    .tag{font-size:.78rem;padding:7px 13px}
+    .google-badge{gap:10px}
+    .google-badge .nota{font-size:1.6rem}
+    .whats-float{width:54px;height:54px;right:16px;bottom:16px}
+    .foot-base{justify-content:center;text-align:center}
+  }
 </style>
 </head>
 <body>
@@ -215,6 +260,9 @@
         (34) 98431-9447
       </a>
       <a class="btn btn-amarelo" href="#orcamento">Pedir orçamento</a>
+      <button class="menu-btn" id="menu-btn" aria-label="Abrir menu" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
     </div>
   </div>
 </header>
@@ -550,6 +598,18 @@
 </a>
 
 <script>
+  // Menu mobile
+  const menuBtn = document.getElementById('menu-btn');
+  const navLinks = document.querySelector('.nav-links');
+  menuBtn.addEventListener('click', () => {
+    const aberto = navLinks.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', aberto);
+  });
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+  }));
+
   // Animação de entrada das seções
   const io = new IntersectionObserver(entries => {
     entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } });
